@@ -73,6 +73,14 @@ export class EvaluationProcessor extends WorkerHost {
           userId: submission.userId,
           submittedAt: submission.submittedAt,
           contestStartedAt: submission.contest?.startsAt ?? null,
+          problemId: submission.problemId,
+        });
+        this.gateway.emitLeaderboard(submission.contestId, entries);
+      } else {
+        const entries = await this.leaderboard.applySubmissionPenalty({
+          contestId: submission.contestId,
+          userId: submission.userId,
+          verdict: result.verdict,
         });
         this.gateway.emitLeaderboard(submission.contestId, entries);
       }

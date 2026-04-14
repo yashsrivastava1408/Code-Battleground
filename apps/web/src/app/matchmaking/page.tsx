@@ -32,80 +32,96 @@ export default function MatchmakingPage() {
         return;
       }
 
-      setStatus(`Searching... Arraying opponents. Queue: ${result.queueSize}`);
+      setStatus(`SEARCHING_SUBSTRATE... QUEUE_SIZE: ${result.queueSize}`);
     } catch (error) {
-      setStatus(error instanceof Error ? error.message : 'Matchmaking failed.');
+      setStatus(error instanceof Error ? error.message : 'Uplink failure.');
       setLoading(false);
     }
   }
 
   return (
     <AppShell>
-      {/* Background Aurora overlay just for the Matchmaking view */}
-      <div className="fixed inset-0 z-0 pointer-events-none opacity-50">
-        <div className="absolute top-[10%] left-[20%] w-[50%] h-[40%] bg-primary/30 rounded-full blur-[150px] mix-blend-screen animate-blob"></div>
-        <div className="absolute bottom-[20%] right-[20%] w-[50%] h-[50%] bg-secondary/20 rounded-full blur-[150px] mix-blend-screen animate-blob animation-delay-4000"></div>
-      </div>
-
-      <div className="relative z-10 w-full min-h-[70vh] flex flex-col items-center justify-center -mt-8">
+      <div className="full-width-container min-h-[85vh] flex flex-col items-center justify-center py-20">
         
-        <form onSubmit={join} className="w-full max-w-lg overflow-hidden rounded-[2.5rem] border border-white/10 bg-surface/30 backdrop-blur-3xl shadow-[0_0_80px_rgba(168,85,247,0.15)] animate-slideUp relative group">
+        <div className="relative w-full max-w-2xl animate-slideUp">
+          {/* External Tactical Frame */}
+          <div className="absolute -inset-6 border border-white/5 rounded-[4rem] pointer-events-none" />
           
-          {/* Animated Scanning Beam for aesthetics */}
-          {loading && (
-            <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary to-transparent animate-[shimmer_2s_infinite]"></div>
-          )}
-          
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-1 bg-gradient-to-r from-transparent via-primary to-transparent opacity-50"></div>
-
-          <div className="p-10 md:p-12">
-            <div className="text-center mb-10">
-              <div className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-white/5 border border-white/10 shadow-inner mb-6 relative">
-                 <div className={`absolute inset-0 rounded-full border-t-2 border-primary ${loading ? 'animate-spin' : ''}`}></div>
-                 <span className="text-2xl">⚡️</span>
-              </div>
-              <h1 className="text-3xl md:text-4xl font-black text-white tracking-tight">Enter The Arena</h1>
-              <p className="mt-3 text-text-muted font-medium">Configure your battle parameters to find the perfect opponent.</p>
-            </div>
-
-            <div className="space-y-6">
-              <div className={loading ? 'opacity-50 pointer-events-none transition-opacity' : ''}>
-                <SelectField label="" name="difficulty" defaultValue="EASY" className="w-full rounded-2xl border border-white/10 bg-black/40 px-5 py-4 text-base font-semibold text-white outline-none transition-all focus:border-primary/50 focus:bg-black/60 focus:ring-2 focus:ring-primary/20 appearance-none">
-                  <option value="EASY">Difficulty: Easy</option>
-                  <option value="MEDIUM">Difficulty: Medium</option>
-                  <option value="HARD">Difficulty: Hard</option>
-                </SelectField>
-              </div>
-
-              <div className={loading ? 'opacity-50 pointer-events-none transition-opacity' : ''}>
-                <Field label="" name="topic" placeholder="Target Topic (e.g. arrays)" className="w-full rounded-2xl border border-white/10 bg-black/40 px-5 py-4 text-base text-white placeholder-text-muted outline-none transition-all focus:border-primary/50 focus:bg-black/60 focus:ring-2 focus:ring-primary/20" />
-              </div>
-
-              <div className={loading ? 'opacity-50 pointer-events-none transition-opacity' : ''}>
-                <Field label="" name="roomSize" type="number" min={2} max={50} defaultValue={2} className="w-full rounded-2xl border border-white/10 bg-black/40 px-5 py-4 text-base text-white placeholder-text-muted outline-none transition-all focus:border-primary/50 focus:bg-black/60 focus:ring-2 focus:ring-primary/20" />
-              </div>
-
-              <div className="pt-4 max-w-sm mx-auto">
-                <Button 
-                  disabled={loading} 
-                  className={`w-full !rounded-full !h-14 font-black tracking-widest uppercase transition-all duration-300 ${loading ? 'opacity-80 scale-95 shadow-[0_0_40px_rgba(168,85,247,0.4)]' : 'hover:scale-105'}`}
-                >
-                  {loading ? 'Searching Server...' : 'Join Queue'}
-                </Button>
-              </div>
-            </div>
-
-            {status && (
-              <div className="mt-8 rounded-2xl border border-primary/20 bg-primary/10 p-5 text-center animate-slideUp">
-                <span className="relative flex h-3 w-3 mx-auto mb-3">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-3 w-3 bg-primary"></span>
-                </span>
-                <p className="font-bold text-primary tracking-wide">{status}</p>
-              </div>
+          <form 
+            onSubmit={join} 
+            className="relative w-full overflow-hidden rounded-[3rem] border border-white/10 bg-white/[0.02] p-12 md:p-16 shadow-2xl backdrop-blur-3xl tactical-corners group"
+          >
+            {/* Animated Loading Ray */}
+            {loading && (
+              <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary to-transparent animate-[shimmer_2s_infinite] z-20" />
             )}
+            
+            <div className="relative z-10 flex flex-col gap-12">
+              <header className="text-center space-y-4">
+                <div className="flex items-center justify-center gap-3">
+                  <span className="h-px w-8 bg-primary/30" />
+                  <p className="text-[10px] font-black uppercase tracking-[0.4em] text-primary">Deployment Module_v4.0</p>
+                  <span className="h-px w-8 bg-primary/30" />
+                </div>
+                <h1 className="text-5xl md:text-6xl font-black text-white tracking-tighter uppercase italic drop-shadow-2xl">
+                  Arena Uplink
+                </h1>
+                <p className="text-sm font-medium text-white/20 tracking-widest uppercase italic max-w-md mx-auto">
+                  Configure combat parameters for optimal matchmaking synchronization.
+                </p>
+              </header>
+
+              <div className="grid gap-8">
+                <div className={`space-y-2 ${loading ? 'opacity-30 pointer-events-none' : ''} transition-all duration-500`}>
+                  <label className="text-[9px] font-black uppercase tracking-[0.2em] text-white/30 ml-4">Target Severity</label>
+                  <SelectField label="" name="difficulty" defaultValue="EASY" className="!h-16 bg-white/[0.03] border-white/10 text-xs font-black uppercase tracking-widest">
+                    <option value="EASY">LEVEL_01: INITIATE (EASY)</option>
+                    <option value="MEDIUM">LEVEL_02: VETERAN (MEDIUM)</option>
+                    <option value="HARD">LEVEL_03: ELITE (HARD)</option>
+                  </SelectField>
+                </div>
+
+                <div className={`space-y-2 ${loading ? 'opacity-30 pointer-events-none' : ''} transition-all duration-500`}>
+                   <label className="text-[9px] font-black uppercase tracking-[0.2em] text-white/30 ml-4">Circuit Filter (Optional)</label>
+                   <Field label="" name="topic" placeholder="e.g. ARRAY_SUBSTRATE" className="!h-16 bg-white/[0.03] border-white/10 text-xs font-black tracking-widest uppercase" />
+                </div>
+
+                <div className={`space-y-2 ${loading ? 'opacity-30 pointer-events-none' : ''} transition-all duration-500`}>
+                   <label className="text-[9px] font-black uppercase tracking-[0.2em] text-white/30 ml-4">Node Capacity</label>
+                   <Field label="" name="roomSize" type="number" min={2} max={50} defaultValue={2} className="!h-16 bg-white/[0.03] border-white/10 text-xs font-black tracking-widest" />
+                </div>
+
+                <div className="pt-6">
+                  <Button 
+                    disabled={loading} 
+                    className={`w-full !h-20 !rounded-2xl font-black tracking-[0.4em] uppercase transition-all duration-500 shadow-[0_0_40px_rgba(6,182,212,0.2)] ${loading ? 'opacity-50 scale-95' : 'hover:scale-[1.02] hover:shadow-[0_0_60px_rgba(6,182,212,0.4)] hover:bg-white hover:text-black'}`}
+                  >
+                    {loading ? 'Initializing Array...' : 'Initiate Matchmaking'}
+                  </Button>
+                </div>
+              </div>
+
+              {status && (
+                <div className="mt-4 rounded-[2rem] border border-primary/20 bg-primary/5 p-8 text-center animate-slideUp tactical-corners">
+                  <div className="flex flex-col items-center gap-4">
+                    <div className="relative h-4 w-4">
+                      <div className="absolute inset-0 rounded-full bg-primary animate-ping opacity-40" />
+                      <div className="relative h-4 w-4 rounded-full bg-primary shadow-[0_0_15px_var(--primary)]" />
+                    </div>
+                    <p className="text-[10px] font-black text-primary tracking-[0.3em] uppercase">{status}</p>
+                  </div>
+                </div>
+              )}
+            </div>
+          </form>
+          
+          {/* Decorative Technical Overlay */}
+          <div className="mt-12 flex justify-between items-center px-10 text-[8px] font-black uppercase tracking-[0.5em] text-white/10">
+            <span>Auth: RSA-4096</span>
+            <div className="h-px flex-1 mx-10 bg-white/5" />
+            <span>Region: SYNC_READY</span>
           </div>
-        </form>
+        </div>
       </div>
     </AppShell>
   );

@@ -39,19 +39,68 @@ export default function CreateRoomPage() {
 
   return (
     <AppShell>
-      <form onSubmit={createRoom} className="mx-auto grid max-w-xl gap-4 rounded border border-line bg-white p-6">
-        <h1 className="text-3xl font-black">Create Private Room</h1>
-        <Field label="Max Players" name="maxPlayers" type="number" min={2} max={50} defaultValue={4} />
-        <Field label="Topic" name="topic" placeholder="arrays" />
-        <SelectField label="Difficulty" name="difficulty" defaultValue="EASY">
-          <option value="EASY">Easy</option>
-          <option value="MEDIUM">Medium</option>
-          <option value="HARD">Hard</option>
-        </SelectField>
-        <Field label="Password" name="password" type="password" placeholder="Optional" />
-        {error ? <p className="text-sm font-semibold text-signal">{error}</p> : null}
-        <Button disabled={loading}>{loading ? 'Creating...' : 'Create Room'}</Button>
-      </form>
+      <div className="flex min-h-[80vh] items-center justify-center p-6">
+        <form 
+          onSubmit={createRoom} 
+          className="relative w-full max-w-xl animate-slideUp overflow-hidden rounded-[2.5rem] border border-white/10 bg-surface-elevated/40 p-10 shadow-2xl backdrop-blur-2xl"
+        >
+          {/* Subtle Ambient Glow */}
+          <div className="absolute -left-20 -top-20 h-64 w-64 animate-blob rounded-full bg-amber-500/10 blur-3xl" />
+          
+          <div className="relative z-10 flex flex-col gap-8">
+            <div>
+              <p className="text-xs font-black uppercase tracking-[0.3em] text-amber-500">Operation Setup</p>
+              <h1 className="text-4xl font-black tracking-tighter text-text">Initialize Private Room</h1>
+            </div>
+
+            <div className="grid gap-6">
+              <div className="grid gap-4 md:grid-cols-2">
+                <Field 
+                  label="Mission Capacity (Max Players)" 
+                  name="maxPlayers" 
+                  type="number" 
+                  min={2} 
+                  max={50} 
+                  defaultValue={4} 
+                />
+                <Field 
+                  label="Tactical Focus (Topic)" 
+                  name="topic" 
+                  placeholder="e.g. dynamic-programming" 
+                />
+              </div>
+
+              <div className="grid gap-4 md:grid-cols-2">
+                <SelectField label="Combat Difficulty" name="difficulty" defaultValue="EASY">
+                  <option value="EASY">Easy - Field Agent</option>
+                  <option value="MEDIUM">Medium - Special Ops</option>
+                  <option value="HARD">Hard - Elite Tier</option>
+                </SelectField>
+                <Field 
+                  label="Encryption Key (Password)" 
+                  name="password" 
+                  type="password" 
+                  placeholder="Optional secure entry" 
+                />
+              </div>
+            </div>
+
+            {error ? (
+              <div className="rounded-xl border border-rose-500/20 bg-rose-500/10 p-3 text-center text-sm font-bold text-rose-400">
+                {error}
+              </div>
+            ) : null}
+
+            <Button 
+              variant="primary" 
+              className="!py-4 text-lg font-black tracking-widest uppercase bg-gradient-to-r from-amber-600 to-amber-500 border-none hover:from-amber-500 hover:to-amber-400"
+              disabled={loading}
+            >
+              {loading ? 'Transmitting Data...' : 'Establish Secure Room'}
+            </Button>
+          </div>
+        </form>
+      </div>
     </AppShell>
   );
 }

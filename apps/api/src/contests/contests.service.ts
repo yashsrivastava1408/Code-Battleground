@@ -23,12 +23,25 @@ export class ContestsService {
       input.problemId !== undefined
         ? await this.prisma.problem.findUnique({ where: { id: input.problemId } })
         : await this.prisma.problem.findFirst({
-            where: { difficulty: input.difficulty },
+            where: {
+              difficulty: input.difficulty,
+              testCases: {
+                some: {},
+              },
+            },
             orderBy: { createdAt: 'asc' },
           });
 
     if (!problem) {
       throw new NotFoundException('No problem found for this contest.');
+    }
+
+    const testCaseCount = await this.prisma.testCase.count({
+      where: { problemId: problem.id },
+    });
+
+    if (testCaseCount === 0) {
+      throw new NotFoundException('Selected problem is imported but does not have judge data yet.');
     }
 
     return this.prisma.contest.create({

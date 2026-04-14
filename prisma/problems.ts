@@ -1,5 +1,5 @@
 /**
- * 1000+ competitive programming problems for the Coding Battleground platform.
+ * 2000+ competitive programming problems for the Coding Battleground platform.
  *
  * Topics: arrays, strings, hash-map, sorting, binary-search, two-pointers,
  * stack, queue, recursion, dynamic-programming, graphs, trees, linked-list,
@@ -24,6 +24,9 @@ interface SeedProblem {
     isHidden: boolean;
   }>;
 }
+
+const DEFAULT_VARIANT_COUNT = 180;
+const ARRAY_VARIANT_COUNT = 160;
 
 // ── Starter code templates ──────────────────────────────────────────────────
 
@@ -78,6 +81,7 @@ function arrayProblems(): SeedProblem[] {
     { t: 'Trapping Rain Water', d: 'HARD', desc: 'Given n non-negative integers representing an elevation map, compute how much water it can trap.', in: 'First line: n. Second line: n non-negative integers.', out: 'Total trapped water.', con: '1 <= n <= 100000. 0 <= h[i] <= 1e5.', tc: [{ i: '6\n0 1 0 2 1 0\n', o: '1\n' }, { i: '12\n0 1 0 2 1 0 1 3 2 1 2 1\n', o: '6\n' }] },
     { t: 'Median of Two Sorted Arrays', d: 'HARD', desc: 'Find the median of two sorted arrays in O(log(min(n,m))) time.', in: 'First line: n m. Second line: n integers. Third line: m integers.', out: 'The median (print as float with 1 decimal if needed).', con: '0 <= n, m <= 100000. n + m >= 1.', tc: [{ i: '2 2\n1 3\n2 4\n', o: '2.5\n' }, { i: '2 1\n1 2\n3\n', o: '2.0\n' }] },
     { t: 'First Missing Positive', d: 'HARD', desc: 'Find the smallest missing positive integer in O(n) time.', in: 'First line: n. Second line: n integers.', out: 'Smallest missing positive.', con: '1 <= n <= 100000.', tc: [{ i: '3\n1 2 0\n', o: '3\n' }, { i: '4\n3 4 -1 1\n', o: '2\n' }] },
+    { t: 'ARRAY MAX RANGE QUERY 10', d: 'MEDIUM', desc: 'Given an array of n integers, answer q range queries. Each query asks for the max of elements from index l to r (inclusive, 0-based).', in: 'First line: n q. Second line: n integers. Next q lines: l r.', out: 'For each query, print the max of the range.', con: '1 <= n <= 10000. 1 <= q <= 10000. 0 <= l <= r < n.', tc: [{ i: '5 2\n1 2 3 4 5\n0 2\n1 4\n', o: '3\n5\n' }, { i: '3 1\n10 20 30\n0 2\n', o: '30\n' }] },
   ];
 
   for (let i = 0; i < bases.length; i++) {
@@ -98,9 +102,9 @@ function arrayProblems(): SeedProblem[] {
 
   // Generate parametric variations
   const ops = ['sum', 'product', 'xor', 'min', 'max'];
-  for (let i = 0; i < 40; i++) {
+  for (let i = 0; i < ARRAY_VARIANT_COUNT; i++) {
     const op = ops[i % ops.length];
-    const diff = i < 20 ? 'EASY' : i < 36 ? 'MEDIUM' : 'HARD';
+    const diff = tierForIndex(i, ARRAY_VARIANT_COUNT);
     const title = `Array ${capitalize(op)} Range Query ${i + 1}`;
     problems.push({
       title,
@@ -159,8 +163,8 @@ function stringProblems(): SeedProblem[] {
   }
 
   // Generate pattern match variations
-  for (let i = 0; i < 50; i++) {
-    const diff = i < 25 ? 'EASY' : i < 42 ? 'MEDIUM' : 'HARD';
+  for (let i = 0; i < DEFAULT_VARIANT_COUNT; i++) {
+    const diff = tierForIndex(i, DEFAULT_VARIANT_COUNT);
     const title = `String Pattern Match ${i + 1}`;
     problems.push({
       title,
@@ -212,8 +216,8 @@ function hashMapProblems(): SeedProblem[] {
     });
   }
 
-  for (let i = 0; i < 50; i++) {
-    const diff = i < 22 ? 'EASY' : i < 40 ? 'MEDIUM' : 'HARD';
+  for (let i = 0; i < DEFAULT_VARIANT_COUNT; i++) {
+    const diff = tierForIndex(i, DEFAULT_VARIANT_COUNT);
     const title = `Hash Map Lookup Challenge ${i + 1}`;
     problems.push({
       title,
@@ -272,8 +276,8 @@ function sortingProblems(): SeedProblem[] {
     });
   }
 
-  for (let i = 0; i < 50; i++) {
-    const diff = i < 24 ? 'EASY' : i < 42 ? 'MEDIUM' : 'HARD';
+  for (let i = 0; i < DEFAULT_VARIANT_COUNT; i++) {
+    const diff = tierForIndex(i, DEFAULT_VARIANT_COUNT);
     const title = `Custom Sort Challenge ${i + 1}`;
     problems.push({
       title,
@@ -332,8 +336,8 @@ function binarySearchProblems(): SeedProblem[] {
     });
   }
 
-  for (let i = 0; i < 50; i++) {
-    const diff = i < 22 ? 'EASY' : i < 40 ? 'MEDIUM' : 'HARD';
+  for (let i = 0; i < DEFAULT_VARIANT_COUNT; i++) {
+    const diff = tierForIndex(i, DEFAULT_VARIANT_COUNT);
     const title = `Binary Search Variant ${i + 1}`;
     problems.push({
       title,
@@ -386,8 +390,8 @@ function twoPointerProblems(): SeedProblem[] {
     });
   }
 
-  for (let i = 0; i < 55; i++) {
-    const diff = i < 25 ? 'EASY' : i < 45 ? 'MEDIUM' : 'HARD';
+  for (let i = 0; i < DEFAULT_VARIANT_COUNT; i++) {
+    const diff = tierForIndex(i, DEFAULT_VARIANT_COUNT);
     const title = `Two Pointer Sweep ${i + 1}`;
     problems.push({
       title,
@@ -444,8 +448,8 @@ function stackQueueProblems(): SeedProblem[] {
     });
   }
 
-  for (let i = 0; i < 50; i++) {
-    const diff = i < 22 ? 'EASY' : i < 40 ? 'MEDIUM' : 'HARD';
+  for (let i = 0; i < DEFAULT_VARIANT_COUNT; i++) {
+    const diff = tierForIndex(i, DEFAULT_VARIANT_COUNT);
     const title = `Stack Queue Operation ${i + 1}`;
     problems.push({
       title,
@@ -502,8 +506,8 @@ function recursionProblems(): SeedProblem[] {
     });
   }
 
-  for (let i = 0; i < 50; i++) {
-    const diff = i < 22 ? 'EASY' : i < 40 ? 'MEDIUM' : 'HARD';
+  for (let i = 0; i < DEFAULT_VARIANT_COUNT; i++) {
+    const diff = tierForIndex(i, DEFAULT_VARIANT_COUNT);
     const title = `Recursive Challenge ${i + 1}`;
     problems.push({
       title,
@@ -567,8 +571,8 @@ function dpProblems(): SeedProblem[] {
     });
   }
 
-  for (let i = 0; i < 45; i++) {
-    const diff = i < 15 ? 'EASY' : i < 36 ? 'MEDIUM' : 'HARD';
+  for (let i = 0; i < DEFAULT_VARIANT_COUNT; i++) {
+    const diff = tierForIndex(i, DEFAULT_VARIANT_COUNT);
     const title = `DP Challenge ${i + 1}`;
     problems.push({
       title,
@@ -632,8 +636,8 @@ function graphTreeProblems(): SeedProblem[] {
     });
   }
 
-  for (let i = 0; i < 45; i++) {
-    const diff = i < 15 ? 'EASY' : i < 36 ? 'MEDIUM' : 'HARD';
+  for (let i = 0; i < DEFAULT_VARIANT_COUNT; i++) {
+    const diff = tierForIndex(i, DEFAULT_VARIANT_COUNT);
     const isTree = i % 3 === 0;
     const title = isTree ? `Tree Traversal Challenge ${i + 1}` : `Graph Algorithm ${i + 1}`;
     problems.push({
@@ -689,8 +693,8 @@ function linkedListProblems(): SeedProblem[] {
     });
   }
 
-  for (let i = 0; i < 50; i++) {
-    const diff = i < 24 ? 'EASY' : i < 42 ? 'MEDIUM' : 'HARD';
+  for (let i = 0; i < DEFAULT_VARIANT_COUNT; i++) {
+    const diff = tierForIndex(i, DEFAULT_VARIANT_COUNT);
     const title = `Linked List Manipulation ${i + 1}`;
     problems.push({
       title,
@@ -745,8 +749,8 @@ function greedyProblems(): SeedProblem[] {
     });
   }
 
-  for (let i = 0; i < 50; i++) {
-    const diff = i < 22 ? 'EASY' : i < 40 ? 'MEDIUM' : 'HARD';
+  for (let i = 0; i < DEFAULT_VARIANT_COUNT; i++) {
+    const diff = tierForIndex(i, DEFAULT_VARIANT_COUNT);
     const title = `Greedy Optimization ${i + 1}`;
     problems.push({
       title,
@@ -801,8 +805,8 @@ function mathProblems(): SeedProblem[] {
     });
   }
 
-  for (let i = 0; i < 50; i++) {
-    const diff = i < 24 ? 'EASY' : i < 42 ? 'MEDIUM' : 'HARD';
+  for (let i = 0; i < DEFAULT_VARIANT_COUNT; i++) {
+    const diff = tierForIndex(i, DEFAULT_VARIANT_COUNT);
     const title = `Math Challenge ${i + 1}`;
     problems.push({
       title,
@@ -831,6 +835,18 @@ function slugify(text: string): string {
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/(^-|-$)/g, '');
+}
+
+function tierForIndex(index: number, total: number): SeedProblem['difficulty'] {
+  if (index < Math.floor(total * 0.45)) {
+    return 'EASY';
+  }
+
+  if (index < Math.floor(total * 0.8)) {
+    return 'MEDIUM';
+  }
+
+  return 'HARD';
 }
 
 function capitalize(s: string): string {

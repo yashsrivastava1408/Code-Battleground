@@ -2,6 +2,7 @@ import {
   Body,
   Controller,
   Delete,
+  Get,
   Param,
   Patch,
   Post,
@@ -15,6 +16,26 @@ import { CreateProblemDto, UpdateProblemDto } from './admin-problems.dto';
 @UseGuards(AdminGuard)
 export class AdminProblemsController {
   constructor(private readonly prisma: PrismaService) {}
+
+  @Get()
+  async findAll() {
+    return this.prisma.problem.findMany({
+      include: {
+        _count: {
+          select: { testCases: true, contestProblems: true, submissions: true },
+        },
+      },
+      orderBy: { createdAt: 'desc' },
+    });
+  }
+
+  @Get(':id')
+  async findOne(@Param('id') id: string) {
+    return this.prisma.problem.findUniqueOrThrow({
+      where: { id },
+      include: { testCases: true },
+    });
+  }
 
   @Post()
   async create(@Body() dto: CreateProblemDto) {

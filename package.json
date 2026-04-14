@@ -6,6 +6,8 @@
   "packageManager": "pnpm@9.15.0",
   "scripts": {
     "dev": "corepack pnpm --parallel --filter @battle/api --filter @battle/web dev",
+    "start:platform": "node scripts/platform-runner.mjs start",
+    "boot:platform": "node scripts/platform-runner.mjs boot",
     "build": "corepack pnpm --filter @battle/shared build && corepack pnpm --filter @battle/api build && corepack pnpm --filter @battle/web build",
     "lint": "corepack pnpm --filter @battle/api lint && corepack pnpm --filter @battle/web lint",
     "typecheck": "corepack pnpm --filter @battle/shared typecheck && corepack pnpm --filter @battle/api typecheck && corepack pnpm --filter @battle/web typecheck",
@@ -13,6 +15,7 @@
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
     "db:seed": "tsx prisma/seed.ts",
+    "db:import:kdn251": "node scripts/import-kdn251-interviews.mjs",
     "docker:up": "docker compose up -d",
     "docker:down": "docker compose down"
   },

@@ -1,5 +1,11 @@
 import { InjectQueue } from '@nestjs/bullmq';
-import { Injectable } from '@nestjs/common';
+import {
+  ConflictException,
+  ForbiddenException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
+import { ContestStatus } from '@prisma/client';
 import { Queue } from 'bullmq';
 import { PrismaService } from '../common/prisma/prisma.service';
 import { CreateSubmissionDto } from './dto';
@@ -14,6 +20,8 @@ export class SubmissionsService {
   ) {}
 
   async create(userId: string, dto: CreateSubmissionDto) {
+    await this.ensureSubmissionAllowed(userId, dto);
+
     const submission = await this.prisma.submission.create({
       data: {
         userId,
@@ -62,5 +70,77 @@ export class SubmissionsService {
         },
       },
     });
+  }
+
+  private async ensureSubmissionAllowed(userId: string, dto: CreateSubmissionDto) {
+    const problem = await this.prisma.problem.findUnique({
+      where: { id: dto.problemId },
+      select: {
+        id: true,
+        _count: {
+          select: {
+            testCases: true,
+          },
+        },
+      },
+    });
+
+    if (!problem) {
+      throw new NotFoundException('Problem not found.');
+    }
+
+    if (problem._count.testCases === 0) {
+      throw new ConflictException(
+        'This imported problem does not have judge data yet. Curate tests before allowing submissions.',
+      );
+    }
+
+    if (!dto.contestId) {
+      return;
+    }
+
+    const contest = await this.prisma.contest.findUnique({
+      where: { id: dto.contestId },
+      include: {
+        participants: {
+          where: { userId },
+          select: { userId: true },
+        },
+        problems: {
+          where: { problemId: dto.problemId },
+          select: { problemId: true },
+        },
+      },
+    });
+
+    if (!contest) {
+      throw new NotFoundException('Contest not found.');
+    }
+
+    if (contest.status !== ContestStatus.ACTIVE) {
+      throw new ForbiddenException('This contest is not accepting submissions.');
+    }
+
+    if (contest.participants.length === 0) {
+      throw new ForbiddenException('You are not a participant in this contest.');
+    }
+
+    if (contest.problems.length === 0) {
+      throw new ForbiddenException('This problem is not part of the contest.');
+    }
+
+    const previousAccepted = await this.prisma.submission.findFirst({
+      where: {
+        userId,
+        contestId: dto.contestId,
+        problemId: dto.problemId,
+        verdict: 'ACCEPTED',
+      },
+      select: { id: true },
+    });
+
+    if (previousAccepted) {
+      throw new ConflictException('You have already solved this problem in the contest.');
+    }
   }
 }

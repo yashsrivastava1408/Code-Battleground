@@ -63,31 +63,80 @@ export function ContestView({ contest }: { contest: Contest }) {
   }, [contest.durationSeconds, contest.startsAt, tick]);
 
   return (
-    <div className="grid gap-6">
-      <section className="flex flex-wrap items-center justify-between gap-3 rounded border border-line bg-white p-4">
-        <div>
-          <p className="text-sm font-black text-mint">Contest</p>
-          <h1 className="text-2xl font-black">{contest.id}</h1>
-        </div>
-        <div className="text-right">
-          <p className="text-sm font-black text-steel">Time Left</p>
-          <p className="text-2xl font-black">{Math.floor(remainingSeconds / 60)}:{String(remainingSeconds % 60).padStart(2, '0')}</p>
-        </div>
-      </section>
-      <section className="grid gap-4 rounded border border-line bg-white p-4">
-        <h2 className="text-2xl font-black">Leaderboard</h2>
-        <div className="grid gap-2">
-          {leaderboard.map((entry) => (
-            <div key={entry.userId} className="grid grid-cols-[50px_1fr_90px_90px] gap-3 rounded border border-line p-3 text-sm">
-              <span className="font-black">#{entry.rank}</span>
-              <span className="font-bold">{entry.username}</span>
-              <span>{entry.score} pts</span>
-              <span>{entry.penaltySeconds}s</span>
+    <div className="flex flex-col gap-8 animate-slideUp">
+      {/* Tactical Header */}
+      <section className="relative overflow-hidden rounded-[2.5rem] border border-white/10 bg-surface-elevated/40 p-8 shadow-2xl backdrop-blur-2xl">
+        <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-primary/10 blur-3xl" />
+        
+        <div className="relative z-10 flex flex-wrap items-center justify-between gap-6">
+          <div className="flex flex-col gap-2">
+            <p className="text-xs font-black uppercase tracking-[0.3em] text-primary">Live Engagement</p>
+            <div className="flex items-center gap-4">
+               <h1 className="text-4xl font-black tracking-tighter text-text leading-none">{contest.id}</h1>
+               <div className="flex items-center gap-2 rounded-full bg-rose-500/20 px-3 py-1 text-[10px] font-black text-rose-500 border border-rose-500/30">
+                  <div className="h-1.5 w-1.5 animate-pulse rounded-full bg-rose-500 shadow-[0_0_8px_rgba(244,63,94,0.8)]" />
+                  LIVE_SYNC
+               </div>
             </div>
-          ))}
+          </div>
+
+          <div className="flex items-center gap-8">
+            <div className="flex flex-col items-end">
+               <span className="text-[10px] font-black uppercase opacity-50 tracking-widest">Time Remaining</span>
+               <p className={`text-4xl font-black tracking-tighter font-mono ${remainingSeconds < 60 ? 'text-rose-500 animate-pulse' : 'text-text'}`}>
+                 {Math.floor(remainingSeconds / 60)}:{String(remainingSeconds % 60).padStart(2, '0')}
+               </p>
+            </div>
+          </div>
         </div>
       </section>
-      {problem ? <ProblemWorkspace problem={problem} contestId={contest.id} /> : null}
+
+      {/* Main Battle Grid */}
+      <div className="grid gap-8 lg:grid-cols-4">
+        {/* Ranked Leaderboard Sidebar */}
+        <section className="lg:col-span-1 flex flex-col gap-6">
+           <div className="rounded-[2rem] border border-white/5 bg-surface/30 p-8 backdrop-blur-xl h-full">
+              <h2 className="mb-6 text-xs font-black uppercase tracking-widest text-text-muted">Live Rankings</h2>
+              <div className="flex flex-col gap-3">
+                {leaderboard.map((entry) => (
+                  <div 
+                    key={entry.userId} 
+                    className={`group flex flex-col gap-2 rounded-2xl border p-4 transition-all ${
+                      entry.rank === 1 
+                        ? 'bg-primary/10 border-primary/30 shadow-[0_0_20px_rgba(168,85,247,0.1)]' 
+                        : 'bg-white/2 border-white/5 hover:bg-white/5'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between">
+                       <span className={`text-xs font-black ${entry.rank === 1 ? 'text-primary' : 'text-text-muted'}`}>#{entry.rank}</span>
+                       <span className="text-[10px] font-bold text-text-muted opacity-50">{entry.score} PTS</span>
+                    </div>
+                    <span className="font-black text-sm truncate">{entry.username}</span>
+                    <div className="h-1 w-full bg-white/5 rounded-full overflow-hidden">
+                       <div 
+                        className={`h-full transition-all duration-500 ${entry.rank === 1 ? 'bg-primary' : 'bg-white/20'}`}
+                        style={{ width: `${Math.min(100, (entry.score / 1000) * 100)}%` }} // Assuming max score 1000 for visuals
+                       />
+                    </div>
+                  </div>
+                ))}
+              </div>
+           </div>
+        </section>
+
+        {/* Tactical Workspace */}
+        <section className="lg:col-span-3">
+           {problem ? (
+             <div className="rounded-[2.5rem] overflow-hidden border border-white/10 shadow-3xl">
+               <ProblemWorkspace problem={problem} contestId={contest.id} />
+             </div>
+           ) : (
+             <div className="flex h-64 items-center justify-center rounded-[2.5rem] border border-dashed border-white/10">
+                <p className="text-text-muted italic">Awaiting problem transmission...</p>
+             </div>
+           )}
+        </section>
+      </div>
     </div>
   );
 }

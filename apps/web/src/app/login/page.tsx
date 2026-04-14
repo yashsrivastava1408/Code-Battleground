@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { FormEvent, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { AppShell } from '@/components/AppShell';
@@ -32,7 +33,7 @@ export default function LoginPage() {
       setSession(session);
       router.push('/dashboard');
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Login failed.');
+      setError(err instanceof Error ? err.message : 'Uplink synchronization failed.');
     } finally {
       setLoading(false);
     }
@@ -40,13 +41,83 @@ export default function LoginPage() {
 
   return (
     <AppShell>
-      <form onSubmit={onSubmit} className="mx-auto grid max-w-md gap-4 rounded border border-line bg-white p-6">
-        <h1 className="text-3xl font-black">Login</h1>
-        <Field label="Email" name="email" type="email" required defaultValue="demo@battle.dev" />
-        <Field label="Password" name="password" type="password" required defaultValue="password123" />
-        {error ? <p className="text-sm font-semibold text-signal">{error}</p> : null}
-        <Button disabled={loading}>{loading ? 'Logging in...' : 'Login'}</Button>
-      </form>
+      <div className="flex min-h-[85vh] items-center justify-center p-8">
+        <div className="relative w-full max-w-xl animate-slideUp">
+          {/* Tactical Brackets */}
+          <div className="absolute -inset-4 border border-white/5 rounded-[3rem] pointer-events-none" />
+          
+          <form 
+            onSubmit={onSubmit} 
+            className="relative w-full overflow-hidden rounded-[2.5rem] border border-white/10 bg-white/[0.02] p-12 md:p-16 shadow-2xl backdrop-blur-3xl tactical-corners"
+          >
+            <div className="relative z-10 flex flex-col gap-10">
+              <header className="space-y-3">
+                <div className="flex items-center gap-3">
+                  <div className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
+                  <p className="text-[10px] font-black uppercase tracking-[0.4em] text-primary">Regional Uplink_v4.0</p>
+                </div>
+                <h1 className="text-5xl font-black tracking-tighter text-white uppercase italic">
+                  Initialize<br />Connection
+                </h1>
+                <p className="text-sm font-medium text-white/20 tracking-widest uppercase italic">
+                  Secure cryptographic handshake required for terminal access.
+                </p>
+              </header>
+
+              <div className="grid gap-6">
+                <Field 
+                  label="Entity ID (Email)" 
+                  name="email" 
+                  type="email" 
+                  required 
+                  defaultValue="demo@battle.dev"
+                  autoComplete="email"
+                  className="bg-white/[0.03] border-white/10 focus:border-primary/50 text-white placeholder-white/10"
+                />
+                <Field 
+                  label="Access Key (Password)" 
+                  name="password" 
+                  type="password" 
+                  required 
+                  defaultValue="password123"
+                  autoComplete="current-password"
+                  className="bg-white/[0.03] border-white/10 focus:border-primary/50 text-white placeholder-white/10"
+                />
+              </div>
+
+              {error ? (
+                <div className="rounded-xl border border-accent/20 bg-accent/5 p-4 text-center text-[10px] font-black tracking-widest uppercase text-accent animate-pulse">
+                  SYSTEM_ERROR: {error}
+                </div>
+              ) : null}
+
+              <div className="flex flex-col gap-6">
+                <Button 
+                  variant="primary" 
+                  className="!h-16 text-[10px] font-black tracking-[0.4em] uppercase shadow-[0_0_30px_rgba(6,182,212,0.2)] hover:shadow-[0_0_50px_rgba(6,182,212,0.4)] transition-all"
+                  disabled={loading}
+                >
+                  {loading ? 'Synchronizing...' : 'Establish Uplink'}
+                </Button>
+
+                <div className="flex items-center justify-between text-[9px] font-black uppercase tracking-[0.2em] text-white/20 px-2">
+                  <span>No Identity?</span>
+                  <Link href="/register" className="text-primary hover:text-white transition-colors border-b border-primary/20 hover:border-white/40 pb-0.5">
+                    Generate Keys
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </form>
+          
+          {/* Metadata Footer */}
+          <div className="mt-8 flex justify-center gap-12 text-[8px] font-black uppercase tracking-[0.4em] text-white/10">
+            <span>Lat: 37.7749 N</span>
+            <span>Lon: 122.4194 W</span>
+            <span>Alt: 24,000m</span>
+          </div>
+        </div>
+      </div>
     </AppShell>
   );
 }

@@ -1,5 +1,8 @@
 import { Injectable } from '@nestjs/common';
+import { SubmissionVerdict } from '@prisma/client';
 import { PrismaService } from '../common/prisma/prisma.service';
+
+const WRONG_SUBMISSION_PENALTY_SECONDS = 20 * 60;
 
 @Injectable()
 export class LeaderboardService {
@@ -35,7 +38,21 @@ export class LeaderboardService {
     userId: string;
     submittedAt: Date;
     contestStartedAt: Date | null;
+    problemId: string;
   }) {
+    const existingAccepted = await this.prisma.submission.count({
+      where: {
+        contestId: input.contestId,
+        userId: input.userId,
+        problemId: input.problemId,
+        verdict: 'ACCEPTED',
+      },
+    });
+
+    if (existingAccepted > 1) {
+      return this.getContestLeaderboard(input.contestId);
+    }
+
     const penaltySeconds = input.contestStartedAt
       ? Math.max(0, Math.floor((input.submittedAt.getTime() - input.contestStartedAt.getTime()) / 1000))
       : 0;
@@ -55,12 +72,49 @@ export class LeaderboardService {
 
     const entries = await this.getContestLeaderboard(input.contestId);
 
+    await this.persistRanks(input.contestId, entries);
+
+    return entries;
+  }
+
+  async applySubmissionPenalty(input: {
+    contestId: string;
+    userId: string;
+    verdict: SubmissionVerdict;
+  }) {
+    if (input.verdict === 'ACCEPTED' || input.verdict === 'PENDING' || input.verdict === 'RUNNING') {
+      return this.getContestLeaderboard(input.contestId);
+    }
+
+    await this.prisma.contestParticipant.update({
+      where: {
+        contestId_userId: {
+          contestId: input.contestId,
+          userId: input.userId,
+        },
+      },
+      data: {
+        penaltySeconds: {
+          increment: WRONG_SUBMISSION_PENALTY_SECONDS,
+        },
+      },
+    });
+
+    const entries = await this.getContestLeaderboard(input.contestId);
+    await this.persistRanks(input.contestId, entries);
+    return entries;
+  }
+
+  private async persistRanks(
+    contestId: string,
+    entries: Array<{ userId: string; rank: number }>,
+  ) {
     await Promise.all(
       entries.map((entry) =>
         this.prisma.contestParticipant.update({
           where: {
             contestId_userId: {
-              contestId: input.contestId,
+              contestId,
               userId: entry.userId,
             },
           },
@@ -68,7 +122,5 @@ export class LeaderboardService {
         }),
       ),
     );
-
-    return entries;
   }
 }

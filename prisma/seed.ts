@@ -1,10 +1,14 @@
 import { PrismaClient } from '@prisma/client';
 import { hash } from 'argon2';
+import { readFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
 import { problems } from './problems';
 
 const prisma = new PrismaClient();
 
 const BATCH_SIZE = 50;
+
+type SeedProblem = (typeof problems)[number];
 
 async function main() {
   console.log('Seeding database...');
@@ -26,13 +30,16 @@ async function main() {
   console.log('✓ Demo user seeded (admin)');
 
   // ── Problems ──
-  console.log(`Seeding ${problems.length} problems in batches of ${BATCH_SIZE}...`);
+  const importedProblems = await loadImportedProblems();
+  const allProblems = [...problems, ...importedProblems];
+
+  console.log(`Seeding ${allProblems.length} problems in batches of ${BATCH_SIZE}...`);
 
   let created = 0;
   let skipped = 0;
 
-  for (let i = 0; i < problems.length; i += BATCH_SIZE) {
-    const batch = problems.slice(i, i + BATCH_SIZE);
+  for (let i = 0; i < allProblems.length; i += BATCH_SIZE) {
+    const batch = allProblems.slice(i, i + BATCH_SIZE);
 
     for (const problem of batch) {
       try {
@@ -60,12 +67,26 @@ async function main() {
       }
     }
 
-    const progress = Math.min(i + BATCH_SIZE, problems.length);
-    console.log(`  Progress: ${progress}/${problems.length}`);
+    const progress = Math.min(i + BATCH_SIZE, allProblems.length);
+    console.log(`  Progress: ${progress}/${allProblems.length}`);
   }
 
   console.log(`✓ Problems seeded: ${created} created, ${skipped} skipped`);
   console.log('Seeding complete!');
+}
+
+async function loadImportedProblems(): Promise<SeedProblem[]> {
+  const importPath = resolve(__dirname, 'kdn251-import.json');
+
+  try {
+    const raw = await readFile(importPath, 'utf8');
+    const parsed = JSON.parse(raw) as SeedProblem[];
+    console.log(`✓ Loaded ${parsed.length} imported reference problems from kdn251-import.json`);
+    return parsed;
+  } catch {
+    console.log('• No imported reference problem file found; continuing with generated problem set only');
+    return [];
+  }
 }
 
 main()

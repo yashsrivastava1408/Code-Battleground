@@ -2,6 +2,8 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { Difficulty, Prisma } from '@prisma/client';
 import { PrismaService } from '../common/prisma/prisma.service';
 
+const SUPPORTED_LANGUAGES = ['PYTHON', 'CPP', 'JAVA', 'JAVASCRIPT'] as const;
+
 @Injectable()
 export class ProblemsService {
   constructor(private readonly prisma: PrismaService) {}
@@ -32,6 +34,12 @@ export class ProblemsService {
           topicTags: true,
           timeLimitMs: true,
           memoryLimitMb: true,
+          starterCode: true,
+          _count: {
+            select: {
+              testCases: true,
+            },
+          },
         },
         orderBy: [{ difficulty: 'asc' }, { title: 'asc' }],
         skip: filters.skip ?? 0,
@@ -40,7 +48,10 @@ export class ProblemsService {
       this.prisma.problem.count({ where }),
     ]);
 
-    return { items, total };
+    return {
+      items: items.map((problem) => this.serializeProblemSummary(problem)),
+      total,
+    };
   }
 
   async findBySlug(slug: string) {
@@ -55,6 +66,11 @@ export class ProblemsService {
             expectedOutput: true,
           },
         },
+        _count: {
+          select: {
+            testCases: true,
+          },
+        },
       },
     });
 
@@ -62,6 +78,44 @@ export class ProblemsService {
       throw new NotFoundException('Problem not found.');
     }
 
-    return problem;
+    return {
+      ...problem,
+      supportedLanguages: supportedLanguages(problem.starterCode),
+      isJudgeReady: problem._count.testCases > 0,
+    };
   }
+
+  private serializeProblemSummary(
+    problem: Prisma.ProblemGetPayload<{
+      select: {
+        id: true;
+        title: true;
+        slug: true;
+        difficulty: true;
+        topicTags: true;
+        timeLimitMs: true;
+        memoryLimitMb: true;
+        starterCode: true;
+        _count: { select: { testCases: true } };
+      };
+    }>,
+  ) {
+    const { starterCode, _count, ...rest } = problem;
+
+    return {
+      ...rest,
+      supportedLanguages: supportedLanguages(starterCode),
+      isJudgeReady: _count.testCases > 0,
+    };
+  }
+}
+
+function supportedLanguages(starterCode: Prisma.JsonValue) {
+  if (!starterCode || typeof starterCode !== 'object' || Array.isArray(starterCode)) {
+    return [...SUPPORTED_LANGUAGES];
+  }
+
+  const keys = new Set(Object.keys(starterCode));
+  const available = SUPPORTED_LANGUAGES.filter((language) => keys.has(language));
+  return available.length > 0 ? available : [...SUPPORTED_LANGUAGES];
 }
