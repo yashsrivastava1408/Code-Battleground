@@ -1,0 +1,33 @@
+{
+  "name": "coding-battleground-platform",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Real-time coding battle platform MVP.",
+  "packageManager": "pnpm@9.15.0",
+  "scripts": {
+    "dev": "corepack pnpm --parallel --filter @battle/api --filter @battle/web dev",
+    "build": "corepack pnpm --filter @battle/shared build && corepack pnpm --filter @battle/api build && corepack pnpm --filter @battle/web build",
+    "lint": "corepack pnpm --filter @battle/api lint && corepack pnpm --filter @battle/web lint",
+    "typecheck": "corepack pnpm --filter @battle/shared typecheck && corepack pnpm --filter @battle/api typecheck && corepack pnpm --filter @battle/web typecheck",
+    "format": "prettier --write .",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate dev",
+    "db:seed": "tsx prisma/seed.ts",
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.1.0",
+    "argon2": "^0.41.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "@types/node": "^22.10.2",
+    "eslint": "^9.17.0",
+    "prettier": "^3.4.2",
+    "prisma": "^6.1.0",
+    "tsx": "^4.19.2",
+    "typescript-eslint": "^8.19.0",
+    "typescript": "^5.7.2"
+  }
+}

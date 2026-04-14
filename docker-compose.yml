@@ -1,0 +1,59 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: coding-battle-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: coding_battle
+      POSTGRES_USER: battle
+      POSTGRES_PASSWORD: battle
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U battle -d coding_battle"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: coding-battle-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # DB Visualizer on http://localhost:8080
+  # Login with Server: postgres, Username: battle, Password: battle, Database: coding_battle
+  adminer:
+    image: adminer
+    container_name: coding-battle-adminer
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres
+
+  # Redis / BullMQ cache visualizer on http://localhost:8081
+  redis-commander:
+    image: rediscommander/redis-commander:latest
+    container_name: coding-battle-redis-commander
+    restart: unless-stopped
+    environment:
+      - REDIS_HOSTS=local:redis:6379
+    ports:
+      - "8081:8081"
+    depends_on:
+      - redis
+
+volumes:
+  postgres-data:
+  redis-data:

@@ -1,0 +1,185 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Difficulty {
+  EASY
+  MEDIUM
+  HARD
+}
+
+enum ContestMode {
+  MATCHMAKING
+  PRIVATE_ROOM
+  PRACTICE
+}
+
+enum ContestStatus {
+  WAITING
+  ACTIVE
+  ENDED
+  CANCELLED
+}
+
+enum RoomStatus {
+  WAITING
+  ACTIVE
+  CLOSED
+}
+
+enum Language {
+  PYTHON
+  CPP
+  JAVA
+  JAVASCRIPT
+}
+
+enum SubmissionVerdict {
+  PENDING
+  RUNNING
+  ACCEPTED
+  WRONG_ANSWER
+  TIME_LIMIT_EXCEEDED
+  MEMORY_LIMIT_EXCEEDED
+  RUNTIME_ERROR
+  COMPILATION_ERROR
+  INTERNAL_ERROR
+}
+
+model User {
+  id             String               @id @default(cuid())
+  username       String               @unique
+  email          String               @unique
+  passwordHash   String
+  avatarUrl      String?
+  rating         Int                  @default(1000)
+  isAdmin        Boolean              @default(false)
+  createdAt      DateTime             @default(now())
+  updatedAt      DateTime             @updatedAt
+  submissions    Submission[]
+  participations ContestParticipant[]
+  hostedRooms    Room[]               @relation("HostedRooms")
+  roomMembers    RoomMember[]
+}
+
+model Problem {
+  id             String           @id @default(cuid())
+  title          String
+  slug           String           @unique
+  difficulty     Difficulty
+  description    String
+  inputFormat    String
+  outputFormat   String
+  constraints    String
+  topicTags      String[]
+  starterCode    Json
+  timeLimitMs    Int              @default(2000)
+  memoryLimitMb  Int              @default(256)
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+  testCases      TestCase[]
+  contestProblems ContestProblem[]
+  submissions    Submission[]
+}
+
+model TestCase {
+  id             String   @id @default(cuid())
+  problemId      String
+  input          String
+  expectedOutput String
+  isHidden       Boolean  @default(true)
+  weight         Int      @default(1)
+  createdAt      DateTime @default(now())
+  problem        Problem  @relation(fields: [problemId], references: [id], onDelete: Cascade)
+}
+
+model Contest {
+  id           String               @id @default(cuid())
+  mode         ContestMode
+  status       ContestStatus        @default(WAITING)
+  startsAt     DateTime?
+  endsAt       DateTime?
+  durationSeconds Int               @default(1800)
+  createdAt    DateTime             @default(now())
+  room         Room?
+  problems     ContestProblem[]
+  participants ContestParticipant[]
+  submissions  Submission[]
+}
+
+model ContestProblem {
+  id         String  @id @default(cuid())
+  contestId  String
+  problemId  String
+  orderIndex Int
+  contest    Contest @relation(fields: [contestId], references: [id], onDelete: Cascade)
+  problem    Problem @relation(fields: [problemId], references: [id], onDelete: Restrict)
+
+  @@unique([contestId, problemId])
+}
+
+model ContestParticipant {
+  id             String    @id @default(cuid())
+  contestId      String
+  userId         String
+  score          Int       @default(0)
+  penaltySeconds Int       @default(0)
+  rank           Int?
+  ratingDelta    Int?
+  joinedAt       DateTime  @default(now())
+  finishedAt     DateTime?
+  contest        Contest   @relation(fields: [contestId], references: [id], onDelete: Cascade)
+  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([contestId, userId])
+}
+
+model Submission {
+  id           String            @id @default(cuid())
+  userId       String
+  contestId    String?
+  problemId    String
+  language     Language
+  code         String
+  verdict      SubmissionVerdict @default(PENDING)
+  runtimeMs    Int?
+  memoryKb     Int?
+  errorMessage String?
+  submittedAt  DateTime          @default(now())
+  judgedAt     DateTime?
+  user         User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  contest      Contest?          @relation(fields: [contestId], references: [id], onDelete: SetNull)
+  problem      Problem           @relation(fields: [problemId], references: [id], onDelete: Restrict)
+}
+
+model Room {
+  id           String       @id @default(cuid())
+  code         String       @unique
+  hostUserId   String
+  contestId    String?      @unique
+  status       RoomStatus   @default(WAITING)
+  maxPlayers   Int          @default(4)
+  topic        String?
+  difficulty   Difficulty?
+  passwordHash String?
+  createdAt    DateTime     @default(now())
+  host         User         @relation("HostedRooms", fields: [hostUserId], references: [id], onDelete: Cascade)
+  contest      Contest?     @relation(fields: [contestId], references: [id], onDelete: SetNull)
+  members      RoomMember[]
+}
+
+model RoomMember {
+  id       String   @id @default(cuid())
+  roomId   String
+  userId   String
+  joinedAt DateTime @default(now())
+  room     Room     @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([roomId, userId])
+}
