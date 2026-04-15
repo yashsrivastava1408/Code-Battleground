@@ -1,8 +1,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 
-const rootCwd = '/Users/yashsrivastava32/Desktop/coding-battleground-platform';
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const rootCwd = path.join(__dirname, '..');
 const importFile = path.join(rootCwd, 'prisma', 'kdn251-import.json');
 const pnpmCmd = process.platform === 'win32' ? 'pnpm.cmd' : 'pnpm';
 
