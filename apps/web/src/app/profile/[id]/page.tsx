@@ -155,8 +155,8 @@ export default function ProfilePage() {
     return (
       <AppShell>
         <div className="full-width-container h-[50vh] flex flex-col items-center justify-center text-center">
-            <h1 className="text-4xl text-white/20">Identity Not Found</h1>
-            <p className="mt-4 text-white/10 uppercase tracking-[0.2em] text-xs">Entity signal missing from regional substrate.</p>
+            <h1 className="text-4xl text-white/20">Profile Not Found</h1>
+            <p className="mt-4 text-white/10 uppercase tracking-[0.2em] text-xs">The player you are looking for does not exist in our records.</p>
         </div>
       </AppShell>
     );
@@ -192,7 +192,7 @@ export default function ProfilePage() {
           <div className="flex flex-col gap-6 relative">
             <div className="flex items-center gap-3">
               <span className="h-px w-12 bg-primary/40" />
-              <p className="text-[10px] font-black uppercase tracking-[0.4em] text-primary">Combatant Profile_v{user.id.substring(0, 4)}</p>
+              <p className="text-[10px] font-black uppercase tracking-[0.4em] text-primary">Player Profile_v{user.id.substring(0, 4)}</p>
             </div>
             <div className="flex flex-col gap-2">
               <h1 className="text-7xl md:text-[7rem] font-black tracking-tighter text-white drop-shadow-2xl leading-[0.8]">
@@ -200,18 +200,18 @@ export default function ProfilePage() {
               </h1>
               <div className="flex items-center gap-4 mt-4">
                 <div className="px-4 py-1.5 rounded-lg bg-white/5 border border-white/10 text-[10px] font-black text-primary tracking-widest uppercase">
-                  Class: {user.rating > 2000 ? 'EXPERT' : user.rating > 1500 ? 'SENIOR' : 'INITIATE'}
+                  Rank: {user.rating > 2000 ? 'EXPERT' : user.rating > 1500 ? 'SENIOR' : 'INITIATE'}
                 </div>
                 <div className="text-xs font-medium text-white/20 tracking-widest uppercase italic font-mono">
-                  Commissioned: {new Date(user.createdAt).toLocaleDateString(undefined, { month: 'long', year: 'numeric' })}
+                  Joined Arena: {new Date(user.createdAt).toLocaleDateString(undefined, { month: 'long', year: 'numeric' })}
                 </div>
               </div>
             </div>
           </div>
           <div className="flex flex-col items-end gap-2 text-right">
-             <span className="text-[10px] font-black text-white/20 tracking-[0.3em] uppercase">Global Standing</span>
+             <span className="text-[10px] font-black text-white/20 tracking-[0.3em] uppercase">Global Ranking</span>
              <div className="text-6xl font-black text-white tracking-tighter tabular-nums drop-shadow-[0_0_20px_rgba(255,255,255,0.2)]">
-                RANK_{Math.floor(user.rating / 50)}
+                #{Math.floor(user.rating / 50)}
              </div>
           </div>
         </header>
@@ -219,10 +219,10 @@ export default function ProfilePage() {
         {/* Tactical Metrics Hub */}
         <div className="grid gap-8 md:grid-cols-4">
           {[
-            { label: 'Accepted Modules', value: stats.accepted, icon: '⚡', color: 'text-secondary' },
-            { label: 'Signal Pulses', value: stats.submissions, icon: '📡', color: 'text-primary' },
-            { label: 'Active Skirmishes', value: stats.contests, icon: '⚔️', color: 'text-accent' },
-            { label: 'Substrate Affinity', value: `${stats.acceptanceRate}%`, icon: '💠', color: 'text-white' },
+            { label: 'Solved Problems', value: stats.accepted, icon: '⚡', color: 'text-secondary' },
+            { label: 'Total Submissions', value: stats.submissions, icon: '📡', color: 'text-primary' },
+            { label: 'Battles Entry', value: stats.contests, icon: '⚔️', color: 'text-accent' },
+            { label: 'Success Rate', value: `${stats.acceptanceRate}%`, icon: '💠', color: 'text-white' },
           ].map((s) => (
             <div key={s.label} className="group relative flex flex-col gap-4 overflow-hidden rounded-[2.5rem] border border-white/5 bg-white/[0.01] p-10 backdrop-blur-3xl hover:bg-white/[0.03] transition-all duration-500 tactical-corners">
               <span className="text-2xl text-white/20 group-hover:text-white/60 transition-colors">{s.icon}</span>
@@ -238,18 +238,18 @@ export default function ProfilePage() {
         {/* Telemetry Visualizations */}
         <div className="grid gap-8 lg:grid-cols-5">
           <div className="lg:col-span-3 rounded-[3rem] border border-white/5 bg-white/[0.01] p-12 shadow-2xl backdrop-blur-3xl relative overflow-hidden flex flex-col justify-between tactical-corners">
-             <div className="absolute top-0 right-0 p-12 opacity-[0.02] font-black text-[10rem] pointer-events-none tracking-tighter leading-none select-none">DATA</div>
+             <div className="absolute top-0 right-0 p-12 opacity-[0.02] font-black text-[10rem] pointer-events-none tracking-tighter leading-none select-none">STATS</div>
              <header className="mb-12">
-               <h3 className="text-2xl font-black text-white mb-2">Rating Flux</h3>
+               <h3 className="text-2xl font-black text-white mb-2">Rating History</h3>
                <div className="flex items-center gap-3">
                  <div className="h-1.5 w-1.5 rounded-full bg-primary shadow-[0_0_8px_var(--primary)]" />
-                 <span className="text-[10px] font-black text-white/30 uppercase tracking-widest">Signal_Strength: OPTIMAL</span>
+                 <span className="text-[10px] font-black text-white/30 uppercase tracking-widest">ELO PERFORMANCE: ACTIVE</span>
                </div>
              </header>
              <div className="flex flex-col gap-10">
                <div className="flex items-baseline gap-4">
                  <span className="text-7xl font-black tracking-tighter text-white tabular-nums">{user.rating}</span>
-                 <span className="text-xs font-black text-white/20 tracking-widest uppercase">STABILIZED_ELO</span>
+                 <span className="text-xs font-black text-white/20 tracking-widest uppercase">CURRENT RATING</span>
                </div>
                <RatingSparkline ratings={ratingHistory} />
              </div>
@@ -294,8 +294,8 @@ export default function ProfilePage() {
         <div className="rounded-[3rem] border border-white/5 bg-white/[0.01] p-12 backdrop-blur-3xl relative tactical-corners">
           <header className="flex flex-col md:flex-row md:items-center justify-between gap-8 mb-12">
             <div className="space-y-1">
-              <h3 className="text-3xl font-black text-white">Archives</h3>
-              <p className="text-xs font-black text-white/20 uppercase tracking-[0.2em]">Full Engagement History & Metadata</p>
+              <h3 className="text-3xl font-black text-white">Match History</h3>
+              <p className="text-xs font-black text-white/20 uppercase tracking-[0.2em]">Detailed records of your past battles</p>
             </div>
             <div className="h-px hidden md:block flex-1 mx-12 bg-white/5" />
           </header>
@@ -314,15 +314,15 @@ export default function ProfilePage() {
                     </span>
                   </div>
                   <div className="flex flex-col md:items-center gap-1 border-l md:border-l-0 md:border-x border-white/5 px-4 md:px-0">
-                    <span className="text-[9px] font-black text-white/10 uppercase tracking-widest">Standing</span>
+                    <span className="text-[9px] font-black text-white/10 uppercase tracking-widest">Placement</span>
                     <span className="text-2xl font-black text-white tabular-nums">#{m.rank ? m.rank.toString().padStart(2, '0') : '—'}</span>
                   </div>
                   <div className="flex flex-col md:items-center gap-1 border-l md:border-l-0 md:border-r border-white/5 px-4 md:px-0">
-                    <span className="text-[9px] font-black text-white/10 uppercase tracking-widest">Yield_Index</span>
+                    <span className="text-[9px] font-black text-white/10 uppercase tracking-widest">Score</span>
                     <span className="text-2xl font-black text-white tabular-nums">{m.score.toString().padStart(4, '0')}</span>
                   </div>
                   <div className="flex flex-col items-end gap-1">
-                    <span className="text-[9px] font-black text-white/10 uppercase tracking-widest">Flux_Δ</span>
+                    <span className="text-[9px] font-black text-white/10 uppercase tracking-widest">Rating Change</span>
                     <span
                       className={`text-2xl font-black tabular-nums transition-all ${
                         (m.ratingDelta ?? 0) > 0
@@ -342,7 +342,7 @@ export default function ProfilePage() {
             ) : (
               <div className="py-24 text-center rounded-[2rem] border-dashed border-white/5 border flex flex-col items-center justify-center gap-4 bg-white/[0.01]">
                 <div className="h-1 w-1 bg-white/20 rounded-full" />
-                <p className="text-sm font-black text-white/10 uppercase tracking-[0.4em] italic">Historic buffer sanitized. No data recovered.</p>
+                <p className="text-sm font-black text-white/10 uppercase tracking-[0.4em] italic">No battle history found for this player.</p>
                 <div className="h-1 w-1 bg-white/20 rounded-full" />
               </div>
             )}

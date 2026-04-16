@@ -49,38 +49,41 @@ export default function CreateRoomPage() {
           
           <div className="relative z-10 flex flex-col gap-8">
             <div>
-              <p className="text-xs font-black uppercase tracking-[0.3em] text-amber-500">Operation Setup</p>
-              <h1 className="text-4xl font-black tracking-tighter text-text">Initialize Private Room</h1>
+              <p className="text-xs font-black uppercase tracking-[0.3em] text-amber-500">Private Arena Setup</p>
+              <h1 className="text-4xl font-black tracking-tighter text-white">Create Private Room</h1>
             </div>
 
             <div className="grid gap-6">
               <div className="grid gap-4 md:grid-cols-2">
                 <Field 
-                  label="Mission Capacity (Max Players)" 
+                  label="Player Capacity (Max Players)" 
                   name="maxPlayers" 
                   type="number" 
                   min={2} 
                   max={50} 
                   defaultValue={4} 
+                  className="bg-white/5 border-white/10"
                 />
                 <Field 
-                  label="Tactical Focus (Topic)" 
+                  label="Arena Topic (Optional)" 
                   name="topic" 
                   placeholder="e.g. dynamic-programming" 
+                  className="bg-white/5 border-white/10"
                 />
               </div>
 
               <div className="grid gap-4 md:grid-cols-2">
-                <SelectField label="Combat Difficulty" name="difficulty" defaultValue="EASY">
-                  <option value="EASY">Easy - Field Agent</option>
-                  <option value="MEDIUM">Medium - Special Ops</option>
-                  <option value="HARD">Hard - Elite Tier</option>
+                <SelectField label="Problem Difficulty" name="difficulty" defaultValue="EASY" className="bg-white/5 border-white/10">
+                  <option value="EASY">Easy - Beginner</option>
+                  <option value="MEDIUM">Medium - Intermediate</option>
+                  <option value="HARD">Hard - Advanced</option>
                 </SelectField>
                 <Field 
-                  label="Encryption Key (Password)" 
+                  label="Room Password (Optional)" 
                   name="password" 
                   type="password" 
-                  placeholder="Optional secure entry" 
+                  placeholder="Set a password for entry" 
+                  className="bg-white/5 border-white/10"
                 />
               </div>
             </div>
@@ -96,7 +99,7 @@ export default function CreateRoomPage() {
               className="!py-4 text-lg font-black tracking-widest uppercase bg-gradient-to-r from-amber-600 to-amber-500 border-none hover:from-amber-500 hover:to-amber-400"
               disabled={loading}
             >
-              {loading ? 'Transmitting Data...' : 'Establish Secure Room'}
+              {loading ? 'Creating Room...' : 'Create Private Room'}
             </Button>
           </div>
         </form>

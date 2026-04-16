@@ -6,14 +6,14 @@ const config: Config = {
     extend: {
       colors: {
         background: '#000000', // Pitch Black
-        surface: '#0a0a0a', // Extremely dark gray
-        'surface-elevated': '#171717', // Neutral 900
-        primary: '#a855f7', // Purple 500 (brighter for dark)
-        secondary: '#06b6d4', // Cyan 500
+        surface: '#050505', // Deep Onyx
+        'surface-elevated': '#0c0c0c', // Slightly lighter onyx
+        primary: '#f59e0b', // Amber 500 (Battleground Pro Color)
+        secondary: '#06b6d4', // Cyan 500 (Legacy accent)
         accent: '#f43f5e', // Rose 500
         text: '#ffffff', // Pure white
-        'text-muted': '#a1a1aa', // Zinc 400
-        border: '#27272a', // Zinc 800
+        'text-muted': '#71717a', // Zinc 500
+        border: '#1a1a1a', // Deeper Zinc
       },
       fontFamily: {
         sans: [

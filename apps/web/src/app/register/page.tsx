@@ -55,47 +55,50 @@ export default function RegisterPage() {
               <header className="space-y-3">
                 <div className="flex items-center gap-3">
                   <div className="h-1.5 w-1.5 rounded-full bg-secondary animate-pulse" />
-                  <p className="text-[10px] font-black uppercase tracking-[0.4em] text-secondary">New Entity Manifest</p>
+                  <p className="text-[10px] font-black uppercase tracking-[0.4em] text-secondary">Create Account</p>
                 </div>
                 <h1 className="text-5xl font-black tracking-tighter text-white uppercase italic">
-                  Join the<br />Hierarchy
+                  Join the<br />Arena
                 </h1>
                 <p className="text-sm font-medium text-white/20 tracking-widest uppercase italic">
-                  Initialize your cryptographic identity for grid access.
+                  Create your profile to start competing and tracking your progress.
                 </p>
               </header>
 
               <div className="grid gap-6">
                 <Field 
-                  label="Entity Codename" 
+                  label="Username" 
                   name="username" 
                   required 
                   minLength={3} 
                   autoComplete="username"
+                  placeholder="Choose a screen name"
                   className="bg-white/[0.03] border-white/10 focus:border-secondary/50 text-white placeholder-white/10"
                 />
                 <Field 
-                  label="Transmission ID (Email)" 
+                  label="Email Address" 
                   name="email" 
                   type="email" 
                   required 
                   autoComplete="email"
+                  placeholder="Enter your email"
                   className="bg-white/[0.03] border-white/10 focus:border-secondary/50 text-white placeholder-white/10"
                 />
                 <Field 
-                  label="Access Key (Password)" 
+                  label="Password" 
                   name="password" 
                   type="password" 
                   required 
                   minLength={8}
                   autoComplete="new-password"
+                  placeholder="Choose a strong password"
                   className="bg-white/[0.03] border-white/10 focus:border-secondary/50 text-white placeholder-white/10"
                 />
               </div>
 
               {error ? (
                 <div className="rounded-xl border border-accent/20 bg-accent/5 p-4 text-center text-[10px] font-black tracking-widest uppercase text-accent animate-pulse">
-                  MANIFEST_ERROR: {error}
+                  ERROR: {error}
                 </div>
               ) : null}
 
@@ -105,13 +108,13 @@ export default function RegisterPage() {
                   className="!h-16 !bg-secondary !text-black text-[10px] font-black tracking-[0.4em] uppercase shadow-[0_0_30px_rgba(16,185,129,0.2)] hover:shadow-[0_0_50px_rgba(16,185,129,0.4)] transition-all"
                   disabled={loading}
                 >
-                  {loading ? 'Manifesting...' : 'Initialize Identity'}
+                  {loading ? 'Creating Account...' : 'Sign Up Now'}
                 </Button>
 
                 <div className="flex items-center justify-between text-[9px] font-black uppercase tracking-[0.2em] text-white/20 px-2">
-                  <span>Already manifested?</span>
+                  <span>Already have an account?</span>
                   <Link href="/login" className="text-secondary hover:text-white transition-colors border-b border-secondary/20 hover:border-white/40 pb-0.5">
-                    Establish Uplink
+                    Sign In
                   </Link>
                 </div>
               </div>

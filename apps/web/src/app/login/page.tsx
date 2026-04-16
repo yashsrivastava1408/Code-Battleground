@@ -54,40 +54,42 @@ export default function LoginPage() {
               <header className="space-y-3">
                 <div className="flex items-center gap-3">
                   <div className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
-                  <p className="text-[10px] font-black uppercase tracking-[0.4em] text-primary">Regional Uplink_v4.0</p>
+                  <p className="text-[10px] font-black uppercase tracking-[0.4em] text-primary">Secure Login_v1.0</p>
                 </div>
                 <h1 className="text-5xl font-black tracking-tighter text-white uppercase italic">
-                  Initialize<br />Connection
+                  Welcome<br />Back
                 </h1>
                 <p className="text-sm font-medium text-white/20 tracking-widest uppercase italic">
-                  Secure cryptographic handshake required for terminal access.
+                  Please enter your credentials to access your account.
                 </p>
               </header>
 
               <div className="grid gap-6">
                 <Field 
-                  label="Entity ID (Email)" 
+                  label="Email Address" 
                   name="email" 
                   type="email" 
                   required 
                   defaultValue="demo@battle.dev"
                   autoComplete="email"
+                  placeholder="Enter your email"
                   className="bg-white/[0.03] border-white/10 focus:border-primary/50 text-white placeholder-white/10"
                 />
                 <Field 
-                  label="Access Key (Password)" 
+                  label="Password" 
                   name="password" 
                   type="password" 
                   required 
                   defaultValue="password123"
                   autoComplete="current-password"
+                  placeholder="Enter your password"
                   className="bg-white/[0.03] border-white/10 focus:border-primary/50 text-white placeholder-white/10"
                 />
               </div>
 
               {error ? (
                 <div className="rounded-xl border border-accent/20 bg-accent/5 p-4 text-center text-[10px] font-black tracking-widest uppercase text-accent animate-pulse">
-                  SYSTEM_ERROR: {error}
+                  ERROR: {error}
                 </div>
               ) : null}
 
@@ -97,13 +99,13 @@ export default function LoginPage() {
                   className="!h-16 text-[10px] font-black tracking-[0.4em] uppercase shadow-[0_0_30px_rgba(6,182,212,0.2)] hover:shadow-[0_0_50px_rgba(6,182,212,0.4)] transition-all"
                   disabled={loading}
                 >
-                  {loading ? 'Synchronizing...' : 'Establish Uplink'}
+                  {loading ? 'Signing In...' : 'Sign In Now'}
                 </Button>
 
                 <div className="flex items-center justify-between text-[9px] font-black uppercase tracking-[0.2em] text-white/20 px-2">
-                  <span>No Identity?</span>
+                  <span>Don&apos;t have an account?</span>
                   <Link href="/register" className="text-primary hover:text-white transition-colors border-b border-primary/20 hover:border-white/40 pb-0.5">
-                    Generate Keys
+                    Create Account
                   </Link>
                 </div>
               </div>

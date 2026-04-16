@@ -34,6 +34,14 @@ export class LeaderboardGateway {
     this.server.to(`contest:${contestId}`).emit('submission:updated', submission);
   }
 
+  emitWinnerFound(contestId: string, winner: { id: string; username: string }, expiresAt: Date) {
+    this.server.to(`contest:${contestId}`).emit('match:winner-found', {
+      contestId,
+      winner,
+      expiresAt: expiresAt.toISOString(),
+    });
+  }
+
   emitContestEnded(contestId: string) {
     this.server.to(`contest:${contestId}`).emit('contest:ended', { contestId });
   }

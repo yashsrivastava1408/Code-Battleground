@@ -4,6 +4,7 @@ import { ContestMode } from '@prisma/client';
 import Redis from 'ioredis';
 import { ContestsService } from '../contests/contests.service';
 import { JoinMatchmakingDto } from './dto';
+import { MatchmakingGateway } from './matchmaking.gateway';
 
 @Injectable()
 export class MatchmakingService {
@@ -12,6 +13,7 @@ export class MatchmakingService {
   constructor(
     config: ConfigService,
     private readonly contests: ContestsService,
+    private readonly gateway: MatchmakingGateway,
   ) {
     this.redis = new Redis(config.get<string>('REDIS_URL') ?? 'redis://localhost:6379');
   }
@@ -32,6 +34,8 @@ export class MatchmakingService {
       userIds,
       difficulty: dto.difficulty,
     });
+
+    this.gateway.emitMatchFound(userIds, contest.id);
 
     return { status: 'MATCHED', contest };
   }

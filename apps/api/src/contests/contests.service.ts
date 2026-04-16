@@ -96,6 +96,39 @@ export class ContestsService {
     return contest;
   }
 
+  async startGracePeriod(id: string, winner: { id: string; username: string }) {
+    const contest = await this.prisma.contest.findUnique({
+      where: { id },
+      include: { participants: true },
+    });
+
+    if (!contest || contest.status !== ContestStatus.ACTIVE) return;
+    if (contest.mode === ContestMode.PRACTICE) {
+       // Solo practice ends instantly
+       return this.end(id);
+    }
+
+    // Check if the match is already closing (don't reset the timer)
+    // We can check if endsAt would be sooner than 3 mins already, but 180s is our standard grace.
+    const expiresAt = new Date(Date.now() + 180 * 1000); 
+    const startsAt = contest.startsAt ?? new Date();
+    const durationSeconds = Math.floor((expiresAt.getTime() - startsAt.getTime()) / 1000);
+
+    await this.prisma.contest.update({
+      where: { id },
+      data: {
+        durationSeconds,
+      },
+    });
+
+    this.gateway.emitWinnerFound(id, winner, expiresAt);
+
+    // Schedule the definitive end
+    setTimeout(() => {
+       void this.end(id).catch(err => console.error(`Failed to end contest ${id} after grace:`, err));
+    }, 180 * 1000);
+  }
+
   private contestInclude() {
     return {
       problems: {

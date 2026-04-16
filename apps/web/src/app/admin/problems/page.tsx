@@ -52,10 +52,12 @@ export default function AdminProblemsPage() {
   return (
     <div className="flex flex-col gap-6 animate-slideUp">
       <div className="flex items-center justify-between">
-        <h2 className="text-2xl font-bold">Manage Problems</h2>
-        <Button variant="primary" onClick={() => toast('Problem creation modal coming soon!', 'info')}>
-          Add New Problem
-        </Button>
+        <h2 className="text-2xl font-bold uppercase tracking-tight">Problem Library</h2>
+        <Link href="/admin/problems/create">
+          <Button variant="primary" className="!rounded-xl px-8">
+            Add New Problem
+          </Button>
+        </Link>
       </div>
 
       <div className="overflow-hidden rounded-2xl border border-white/5 bg-surface/30 backdrop-blur-xl">
@@ -72,13 +74,13 @@ export default function AdminProblemsPage() {
             {loading ? (
               <tr>
                 <td colSpan={4} className="px-6 py-10 text-center text-text-muted">
-                  Loading the arsenal...
+                  Loading problem library...
                 </td>
               </tr>
             ) : problems.length === 0 ? (
               <tr>
                 <td colSpan={4} className="px-6 py-10 text-center text-text-muted italic">
-                  No problems found. Start by seeding the database.
+                  No problems found. Start by creating a new one.
                 </td>
               </tr>
             ) : (

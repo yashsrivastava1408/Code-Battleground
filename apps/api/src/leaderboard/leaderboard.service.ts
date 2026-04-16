@@ -33,6 +33,22 @@ export class LeaderboardService {
     }));
   }
 
+  async getGlobalLeaderboard() {
+    return this.prisma.user.findMany({
+      take: 100,
+      select: {
+        id: true,
+        username: true,
+        rating: true,
+        avatarUrl: true,
+        _count: {
+          select: { submissions: { where: { verdict: 'ACCEPTED' } } },
+        },
+      },
+      orderBy: { rating: 'desc' },
+    });
+  }
+
   async applyAcceptedSubmission(input: {
     contestId: string;
     userId: string;

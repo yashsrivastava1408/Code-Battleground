@@ -2,46 +2,41 @@
 
 export function AuraBackground() {
   return (
-    <div className="fixed inset-0 -z-50 overflow-hidden bg-[#020617]">
+    <div className="fixed inset-0 -z-50 overflow-hidden bg-background">
       {/* Aurora Layers */}
-      <div className="absolute inset-0 opacity-40">
-        <div className="absolute -top-[20%] -left-[10%] w-[70%] h-[70%] bg-cyan-500/20 blur-[120px] animate-aurora-slow" />
-        <div className="absolute top-[10%] -right-[10%] w-[60%] h-[80%] bg-indigo-500/20 blur-[120px] animate-aurora-medium" />
-        <div className="absolute -bottom-[20%] left-[20%] w-[80%] h-[60%] bg-emerald-500/10 blur-[120px] animate-aurora-fast" />
+      <div className="absolute inset-0 opacity-30 mix-blend-screen">
+        <div className="absolute -top-[20%] -left-[10%] w-[80%] h-[80%] bg-primary/10 blur-[160px] animate-aurora-slow" />
+        <div className="absolute top-[10%] -right-[10%] w-[70%] h-[90%] bg-orange-950/15 blur-[160px] animate-aurora-medium" />
+        <div className="absolute -bottom-[20%] left-[20%] w-[90%] h-[70%] bg-zinc-800/10 blur-[160px] animate-aurora-fast" />
       </div>
 
-      {/* Star Field (Static SVG Overlay) */}
-      <svg className="absolute inset-0 w-full h-full opacity-30" xmlns="http://www.w3.org/2000/svg">
-        <filter id="noiseFilter">
-          <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch" />
-        </filter>
-        <rect width="100%" height="100%" filter="url(#noiseFilter)" />
-      </svg>
+      {/* High-Fidelity Noise / Grain */}
+      <div className="absolute inset-0 opacity-[0.03] pointer-events-none mix-blend-overlay bg-[url('https://grainy-gradients.vercel.app/noise.svg')]" />
 
       {/* Grid Overlay */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:40px_40px]" />
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px),linear-gradient(to_bottom,#ffffff03_1px,transparent_1px)] bg-[size:60px_60px]" />
       
       {/* Vignette */}
       <div className="absolute inset-0 bg-radial-vignette" />
 
       <style jsx>{`
         @keyframes aurora-1 {
-          0%, 100% { transform: translate(0, 0) scale(1); }
-          50% { transform: translate(50px, 20px) scale(1.1); }
+          0%, 100% { transform: translate(0, 0) scale(1); rotate: 0deg; }
+          50% { transform: translate(100px, 40px) scale(1.1); rotate: 2deg; }
         }
         @keyframes aurora-2 {
-          0%, 100% { transform: translate(0, 0) scale(1.1); }
-          50% { transform: translate(-30px, 40px) scale(1); }
+          0%, 100% { transform: translate(0, 0) scale(1.1); rotate: 0deg; }
+          50% { transform: translate(-80px, 60px) scale(1); rotate: -2deg; }
         }
         @keyframes aurora-3 {
-          0%, 100% { transform: translate(0, 0) scale(1); }
-          50% { transform: translate(20px, -50px) scale(1.2); }
+          0%, 100% { transform: translate(0, 0) scale(1); rotate: 0deg; }
+          50% { transform: translate(40px, -100px) scale(1.2); rotate: 1deg; }
         }
-        .animate-aurora-slow { animation: aurora-1 20s ease-in-out infinite; }
-        .animate-aurora-medium { animation: aurora-2 15s ease-in-out infinite; }
-        .animate-aurora-fast { animation: aurora-3 25s ease-in-out infinite; }
+        .animate-aurora-slow { animation: aurora-1 40s ease-in-out infinite; }
+        .animate-aurora-medium { animation: aurora-2 30s ease-in-out infinite; }
+        .animate-aurora-fast { animation: aurora-3 50s ease-in-out infinite; }
         .bg-radial-vignette {
-          background: radial-gradient(circle at center, transparent 0%, rgba(2, 6, 23, 0.8) 100%);
+          background: radial-gradient(circle at center, transparent 0%, rgba(2, 6, 23, 0.95) 100%);
         }
       `}</style>
     </div>
